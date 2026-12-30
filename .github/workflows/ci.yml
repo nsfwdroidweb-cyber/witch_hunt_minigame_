@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "cursor/**"]
+  pull_request:
+    branches: [main, "cursor/**"]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+      - run: npm ci
+      - run: npm run build -w @witch-hunt/shared
+      - run: npm test
+      - run: npm run build -w @witch-hunt/server
+      - run: npm run build -w @witch-hunt/client
+      # Devvit app uses Node 22+ and Vite 8; optional smoke on main/cursor branches:
+      # - uses: actions/setup-node@v4
+      #   with: { node-version: "22" }
+      # - run: npm run devvit:smoke

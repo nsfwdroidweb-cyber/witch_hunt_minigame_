@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Witch Hunt</title>
+    <link rel="icon" href="/ui-kit/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/ui-kit/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/ui-kit/favicon-16.png" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <!-- v2 UI (docs/design/references/facebook-mafia-ui.md) -->
+    <div id="shell-open-backdrop" class="shell-open-backdrop" aria-hidden="true">
+      <img
+        class="intro-room-bg"
+        src="/ui-kit/intro-room-bg.jpg"
+        alt=""
+        width="1024"
+        height="576"
+        fetchpriority="high"
+      />
+    </div>
+
+    <section id="shell-intro" class="shell-intro" aria-label="Witch Hunt">
+      <div class="shell-intro-chrome">
+        <header class="intro-title" aria-label="Title">
+          <img
+            class="pixel-art intro-title-logo"
+            src="/ui-kit/witch-hunt-logo.png"
+            alt="Witch Hunt"
+            width="184"
+            height="50"
+          />
+        </header>
+
+        <nav class="intro-menu" aria-label="Main menu">
+          <button id="intro-play-btn" type="button" class="kit-btn" title="Play">
+            <img class="pixel-art" src="/ui-kit/btn-play.png" alt="Play" width="86" height="30" />
+          </button>
+          <button id="intro-settings-btn" type="button" class="kit-btn" title="Settings">
+            <img
+              class="pixel-art"
+              src="/ui-kit/btn-settings.png"
+              alt="Settings"
+              width="86"
+              height="30"
+            />
+          </button>
+          <button id="intro-quit-btn" type="button" class="kit-btn" title="Quit">
+            <img class="pixel-art" src="/ui-kit/btn-quit.png" alt="Quit" width="86" height="30" />
+          </button>
+        </nav>
+      </div>
+      <p id="intro-version-code" class="intro-version-code pixel-text" aria-label="Game version"></p>
+    </section>
+
+    <section id="shell-name" class="shell-name shell-intro" hidden aria-label="Enter player name">
+      <div class="shell-name-chrome">
+        <div class="name-entry-plaque pixel-text">
+          <img
+            class="pixel-art name-entry-plaque-bg"
+            src="/ui-kit/name-entry-plaque.png"
+            alt=""
+            width="332"
+            height="88"
+          />
+          <p class="name-entry-prompt">Enter A Player Name:</p>
+          <input
+            id="name-entry-input"
+            type="text"
+            minlength="2"
+            maxlength="20"
+            autocomplete="nickname"
+            spellcheck="false"
+            placeholder="2–20 characters"
+          />
+          <p id="name-entry-error" class="name-entry-error" hidden></p>
+          <button id="name-entry-continue-btn" type="button" class="kit-btn" title="Continue">
+            <img class="pixel-art" src="/ui-kit/btn-play.png" alt="Continue" width="86" height="30" />
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="shell-lobby" class="shell-lobby shell-intro" hidden aria-label="Choose a lobby">
+      <div class="shell-lobby-chrome">
+        <div class="lobby-browser" role="listbox" aria-label="Open lobbies — tap to join">
+          <p id="lobby-list-hint" class="lobby-list-hint pixel-text">Tap a lobby to join</p>
+          <ul id="lobby-list" class="lobby-list"></ul>
+          <p id="lobby-list-msg" class="muted lobby-list-msg"></p>
+        </div>
+      </div>
+    </section>
+
+    <div id="shell-corner-dock" class="shell-corner-dock" aria-label="Support and chat">
+      <div id="intro-support" class="intro-support" hidden>
+        <div class="intro-support-bar">
+          <p class="intro-support-text pixel-text">Like the game? Support the Creator!</p>
+          <div class="intro-support-actions">
+            <a
+              id="intro-feedback-btn"
+              class="kit-btn kit-btn--compact intro-support-btn pixel-text"
+              href="https://github.com/n0social/Witch_Hunt_Game/issues/new/choose"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Report a bug or suggest an update on GitHub"
+            >
+              <span class="lobby-action-text">Feedback</span>
+            </a>
+            <a
+              id="intro-support-btn"
+              class="kit-btn kit-btn--compact intro-support-btn pixel-text"
+              href="https://buymeacoffee.com/n0social"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Support the creator on Buy Me a Coffee"
+            >
+              <span class="lobby-action-text">Support</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <aside id="shell-chat-stack" class="chat-stack chat-stack--shell" aria-label="Chat">
+      <div class="panel-rail chat-panel panel-rail--compact" id="shell-chat-panel" hidden>
+        <header class="rail-header chat-header">
+          <span class="chat-header-plaque">
+            <img
+              class="pixel-art chat-plaque-bg"
+              src="/ui-kit/title-plaque.png"
+              alt=""
+              width="166"
+              height="22"
+            />
+            <span id="shell-chat-channel" class="chat-channel-label">Global</span>
+          </span>
+          <button
+            id="shell-chat-close"
+            type="button"
+            class="btn-ghost rail-close"
+            aria-label="Close chat"
+          >
+            ×
+          </button>
+        </header>
+        <ol id="shell-chat-log" class="chat-scroll pixel-text"></ol>
+        <p id="shell-chat-name-hint" class="chat-compose-hint muted pixel-text" hidden>
+          Set a name to chat
+        </p>
+        <label class="chat-compose">
+          <span class="visually-hidden">Message</span>
+          <input id="shell-chat-input" type="text" placeholder="Global chat…" disabled />
+        </label>
+      </div>
+      <button id="shell-chat-toggle" type="button" class="kit-btn chat-stack-toggle" title="Chat">
+        <img class="pixel-art" src="/ui-kit/btn-chat.png" alt="Chat" width="86" height="30" />
+      </button>
+      <button
+        id="shell-back-btn"
+        type="button"
+        class="kit-btn kit-btn--compact chat-stack-back"
+        title="Back"
+      >
+        <span class="lobby-action-text">Back</span>
+      </button>
+      </aside>
+    </div>
+
+    <div class="app shell-match" id="shell-match" hidden>
+      <div
+        id="lobby-waiting-panel"
+        class="lobby-waiting-panel"
+        hidden
+        aria-live="polite"
+        aria-label="Waiting for players"
+      >
+        <p class="lobby-waiting-title pixel-text">Waiting for players</p>
+        <p id="lobby-waiting-count" class="lobby-waiting-count pixel-text">— / 8</p>
+        <p class="lobby-waiting-hint muted pixel-text">
+          When the circle is full: Assigning the WITCH!—pillow, teen, and role are randomized.
+        </p>
+        <ul id="lobby-waiting-roster" class="lobby-waiting-roster pixel-text" aria-label="Players in this lobby"></ul>
+      </div>
+
+      <div class="match-stage">
+        <div class="match-float-hud" aria-live="polite">
+          <p id="phase-banner-text" class="match-float-phase pixel-text">Connecting…</p>
+          <div class="match-float-trailing">
+            <span id="countdown" class="countdown match-float-countdown pixel-text" hidden></span>
+            <button
+              id="match-menu-btn"
+              type="button"
+              class="kit-btn match-settings-btn"
+              title="Settings"
+              aria-haspopup="dialog"
+              aria-controls="match-menu-dialog"
+            >
+              <img
+                class="pixel-art"
+                src="/ui-kit/btn-settings.png"
+                alt="Settings"
+                width="86"
+                height="30"
+              />
+            </button>
+          </div>
+        </div>
+        <canvas id="room" width="1024" height="576" aria-label="Sanctum circle"></canvas>
+      </div>
+
+      <aside class="right-rail match-rail" id="match-right-rail">
+        <div class="chat-stack chat-stack--in-rail" id="match-chat-stack">
+          <div class="panel-rail chat-panel panel-rail--compact" id="match-chat-panel">
+            <header class="rail-header chat-header">
+              <span class="chat-header-plaque">
+                <img
+                  class="pixel-art chat-plaque-bg"
+                  src="/ui-kit/title-plaque.png"
+                  alt=""
+                  width="166"
+                  height="22"
+                />
+                <span id="match-chat-channel" class="chat-channel-label">Chat</span>
+              </span>
+            </header>
+            <ul id="match-chat-status" class="match-chat-status pixel-text" aria-label="Match status">
+              <li id="chat-status-round" class="chat-line chat-line--status"></li>
+              <li id="chat-status-role" class="chat-line chat-line--status"></li>
+            </ul>
+            <div id="match-live-chat-pane" class="match-chat-pane">
+              <ol id="match-chat-log" class="chat-scroll pixel-text match-chat-scroll"></ol>
+              <section id="night-actions" class="action-panel match-rail-actions" hidden></section>
+            </div>
+            <div id="match-graveyard-pane" class="match-chat-pane" hidden>
+              <p id="match-graveyard-hint" class="graveyard-hint pixel-text">
+                You died! You're in the graveyard.
+              </p>
+              <ol
+                id="match-graveyard-log"
+                class="chat-scroll pixel-text match-chat-scroll match-graveyard-scroll"
+              ></ol>
+            </div>
+            <button id="ready-btn" type="button" class="btn-primary" hidden>Ready</button>
+          </div>
+
+          <div class="panel-rail vote-rail" id="vote-rail" hidden>
+            <h2 class="vote-burn-title pixel-text" id="vote-rail-title">CIRCLE</h2>
+            <div class="vote-ability-row">
+              <button
+                id="ability-btn"
+                type="button"
+                class="kit-btn ability-btn pixel-text"
+                hidden
+                aria-pressed="false"
+              >
+                Ability
+              </button>
+              <button
+                id="ability-pass-btn"
+                type="button"
+                class="kit-btn btn-secondary ability-pass-btn pixel-text"
+                hidden
+              >
+                Pass
+              </button>
+            </div>
+            <div class="vote-burn-layout">
+              <div
+                id="vote-seat-grid"
+                class="vote-seat-grid"
+                role="group"
+                aria-label="Living teens — tap to vote; arm Ability first to target an ability"
+              ></div>
+              <div
+                id="vote-progress"
+                class="vote-progress pixel-text"
+                aria-live="polite"
+                aria-label="Votes submitted"
+              >
+                <span id="vote-progress-count" class="vote-progress-count">0</span>
+                <span class="vote-progress-meta"
+                  >/ <span id="vote-progress-total">8</span> Voted</span
+                >
+              </div>
+            </div>
+            <p id="vote-status" class="vote-status muted pixel-text"></p>
+          </div>
+
+          <label class="chat-compose match-rail-compose pixel-text" id="match-chat-compose">
+            <span class="visually-hidden">Message</span>
+            <input
+              id="match-chat-input"
+              class="pixel-text"
+              type="text"
+              maxlength="500"
+              placeholder="Say something…"
+            />
+          </label>
+
+          <button id="match-chat-toggle" type="button" class="kit-btn chat-stack-toggle" title="Chat">
+            <img class="pixel-art" src="/ui-kit/btn-chat.png" alt="Chat" width="86" height="30" />
+          </button>
+        </div>
+
+        <section id="vote-tally" class="panel-rail vote-tally" hidden>
+          <h3>Vote results</h3>
+          <ul id="vote-tally-list"></ul>
+        </section>
+      </aside>
+
+    </div>
+
+    <dialog
+      id="match-menu-dialog"
+      class="match-menu-dialog settings-dialog pixel-text"
+      aria-labelledby="match-menu-dialog-title"
+    >
+      <h2 id="match-menu-dialog-title">Match</h2>
+      <p class="muted match-menu-hint">The game keeps running while this menu is open.</p>
+      <div class="match-menu-actions">
+        <button id="match-menu-resume-btn" type="button" class="kit-btn kit-btn--compact">
+          <span class="lobby-action-text">Resume</span>
+        </button>
+        <button
+          id="match-menu-leave-btn"
+          type="button"
+          class="kit-btn kit-btn--compact match-menu-leave-btn"
+          aria-haspopup="dialog"
+          aria-controls="match-leave-dialog"
+        >
+          <span class="lobby-action-text">Leave</span>
+        </button>
+      </div>
+    </dialog>
+
+    <dialog
+      id="match-leave-dialog"
+      class="match-leave-dialog settings-dialog pixel-text"
+      aria-labelledby="match-leave-dialog-title"
+    >
+      <h2 id="match-leave-dialog-title">Leave this match?</h2>
+      <p class="muted match-leave-hint">
+        You will leave the circle for everyone. The game keeps running for the others.
+      </p>
+      <div class="match-menu-actions">
+        <button id="match-leave-cancel-btn" type="button" class="kit-btn kit-btn--compact">
+          <span class="lobby-action-text">Stay</span>
+        </button>
+        <button id="match-leave-confirm-btn" type="button" class="kit-btn kit-btn--compact match-menu-leave-btn">
+          <span class="lobby-action-text">Leave match</span>
+        </button>
+      </div>
+    </dialog>
+
+    <dialog id="settings-dialog" class="settings-dialog pixel-text" aria-labelledby="settings-dialog-title">
+      <form id="settings-form" method="dialog">
+        <h2 id="settings-dialog-title">Settings</h2>
+        <label class="settings-audio-row">
+          <input id="settings-lobby-music-muted" type="checkbox" />
+          Mute lobby music (intro &amp; lobby browser)
+        </label>
+        <label class="settings-name-row">
+          Display name
+          <input id="settings-display-name" type="text" maxlength="20" autocomplete="nickname" />
+        </label>
+        <p id="settings-name-error" class="settings-name-error" hidden></p>
+        <div class="settings-actions">
+          <button type="button" id="settings-cancel-btn" class="kit-btn kit-btn--compact">
+            <span class="lobby-action-text">Close</span>
+          </button>
+          <button type="submit" id="settings-save-btn" class="kit-btn kit-btn--compact">
+            <span class="lobby-action-text">Save</span>
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,48 @@
+name: Bug report
+description: Something broke in Witch Hunt (game, lobby, chat, deploy)
+title: "[Bug]: "
+labels: ["bug", "player-feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve Witch Hunt. Include steps so we can reproduce.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What you expected vs what you saw.
+      placeholder: e.g. Vote timer stuck at 0:00 after everyone voted.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Join lobby as Player 2
+        2. …
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where did you play?
+      options:
+        - Public web (browser)
+        - Dev lobby
+        - Facebook embed
+        - Reddit embed
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser / device (optional)
+      placeholder: Chrome on Android, Safari iOS, etc.
+  - type: input
+    id: build
+    attributes:
+      label: Approximate date or commit (optional)
+      placeholder: e.g. Dec 2026 production

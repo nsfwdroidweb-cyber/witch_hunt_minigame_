@@ -1,0 +1,25 @@
+{
+  "name": "witch-hunt",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run build -w @witch-hunt/shared && npm run dev -w @witch-hunt/server & npm run dev -w @witch-hunt/client",
+    "dev:server": "npm run dev -w @witch-hunt/server",
+    "dev:client": "npm run dev -w @witch-hunt/client",
+    "build": "npm run build -w @witch-hunt/shared && npm run build -w @witch-hunt/server && npm run build -w @witch-hunt/client",
+    "build:devvit": "npm run build -w @witch-hunt/shared && npm run build -w @witch-hunt/devvit-app",
+    "devvit:smoke": "bash scripts/devvit-smoke.sh",
+    "devvit:playtest": "npm run build:devvit && npm run dev -w @witch-hunt/devvit-app --",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "sim:bots": "npx tsx packages/shared/src/match/run-bot-report.ts",
+    "sim:ws-bots": "npx tsx packages/server/src/sim/ws-eight-bot-run.ts",
+    "sim:soak": "npx tsx packages/server/src/sim/multi-match-soak.ts"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

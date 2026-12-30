@@ -1,0 +1,9 @@
+{
+  "extends": "./tools/tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "customConditions": ["browser"],
+    "skipLibCheck": true
+  },
+  "include": ["src/client/**/*", "src/shared/**/*"]
+}

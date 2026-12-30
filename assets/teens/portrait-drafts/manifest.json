@@ -1,0 +1,278 @@
+[
+  {
+    "teenId": "T01",
+    "name": "Marcus",
+    "sourceSprite": "t01_seat04_day.png",
+    "seatIndex": "4",
+    "cushion": "N",
+    "facing": "S (toward hub)",
+    "draftPortrait": "portrait-drafts/t01_face_draft.png",
+    "runtimeTarget": "t01_portrait.png",
+    "outlineAudit": {
+      "visible": 7105,
+      "border_light": 4,
+      "border_grey": 14
+    },
+    "cropProfile": {
+      "h": 0.4,
+      "w": 0.7,
+      "top_bias": 0.0,
+      "scale_boost": 1.0,
+      "center_skin": false,
+      "skin_upper_ratio": 0.48
+    }
+  },
+  {
+    "teenId": "T02",
+    "name": "Courtney",
+    "sourceSprite": "t02_seat04_day.png",
+    "seatIndex": "4",
+    "cushion": "N",
+    "facing": "S (toward hub)",
+    "draftPortrait": "portrait-drafts/t02_face_draft.png",
+    "runtimeTarget": "t02_portrait.png",
+    "outlineAudit": {
+      "visible": 15957,
+      "border_light": 0,
+      "border_grey": 0
+    },
+    "cropProfile": {
+      "h": 0.33,
+      "w": 0.54,
+      "top_bias": 0.05,
+      "scale_boost": 1.34,
+      "center_skin": true,
+      "skin_upper_ratio": 0.42
+    }
+  },
+  {
+    "teenId": "T03",
+    "name": "Brian",
+    "sourceSprite": "t03_seat04_day.png",
+    "seatIndex": "4",
+    "cushion": "N",
+    "facing": "S (toward hub)",
+    "draftPortrait": "portrait-drafts/t03_face_draft.png",
+    "runtimeTarget": "t03_portrait.png",
+    "outlineAudit": {
+      "visible": 15285,
+      "border_light": 14,
+      "border_grey": 20
+    },
+    "cropProfile": {
+      "h": 0.3,
+      "w": 0.54,
+      "top_bias": 0.09,
+      "scale_boost": 1.55,
+      "center_skin": true,
+      "skin_upper_ratio": 0.34
+    }
+  },
+  {
+    "teenId": "T04",
+    "name": "Keisha",
+    "sourceSprite": "t04_seat04_day.png",
+    "seatIndex": "4",
+    "cushion": "N",
+    "facing": "S (toward hub)",
+    "draftPortrait": "portrait-drafts/t04_face_draft.png",
+    "runtimeTarget": "t04_portrait.png",
+    "outlineAudit": {
+      "visible": 9290,
+      "border_light": 9,
+      "border_grey": 17
+    },
+    "cropProfile": {
+      "h": 0.4,
+      "w": 0.7,
+      "top_bias": 0.0,
+      "scale_boost": 1.0,
+      "center_skin": false,
+      "skin_upper_ratio": 0.48
+    }
+  },
+  {
+    "teenId": "T05",
+    "name": "Priya",
+    "sourceSprite": "t05_seat04_day.png",
+    "seatIndex": "4",
+    "cushion": "N",
+    "facing": "S (toward hub)",
+    "draftPortrait": "portrait-drafts/t05_face_draft.png",
+    "runtimeTarget": "t05_portrait.png",
+    "outlineAudit": {
+      "visible": 7492,
+      "border_light": 0,
+      "border_grey": 13
+    },
+    "cropProfile": {
+      "h": 0.4,
+      "w": 0.7,
+      "top_bias": 0.0,
+      "scale_boost": 1.0,
+      "center_skin": false,
+      "skin_upper_ratio": 0.48
+    }
+  },
+  {
+    "teenId": "T06",
+    "name": "Brett",
+    "sourceSprite": "t06_seat04_day.png",
+    "seatIndex": "4",
+    "cushion": "N",
+    "facing": "S (toward hub)",
+    "draftPortrait": "portrait-drafts/t06_face_draft.png",
+    "runtimeTarget": "t06_portrait.png",
+    "outlineAudit": {
+      "visible": 7762,
+      "border_light": 0,
+      "border_grey": 12
+    },
+    "cropProfile": {
+      "h": 0.4,
+      "w": 0.7,
+      "top_bias": 0.0,
+      "scale_boost": 1.0,
+      "center_skin": false,
+      "skin_upper_ratio": 0.48
+    }
+  },
+  {
+    "teenId": "T07",
+    "name": "Marissa",
+    "sourceSprite": "t07_seat04_day.png",
+    "seatIndex": "4",
+    "cushion": "N",
+    "facing": "S (toward hub)",
+    "draftPortrait": "portrait-drafts/t07_face_draft.png",
+    "runtimeTarget": "t07_portrait.png",
+    "outlineAudit": {
+      "visible": 15988,
+      "border_light": 69,
+      "border_grey": 0
+    },
+    "cropProfile": {
+      "h": 0.34,
+      "w": 0.56,
+      "top_bias": 0.04,
+      "scale_boost": 1.38,
+      "center_skin": true,
+      "skin_upper_ratio": 0.4
+    }
+  },
+  {
+    "teenId": "T08",
+    "name": "Miguel",
+    "sourceSprite": "t08_seat04_day.png",
+    "seatIndex": "4",
+    "cushion": "N",
+    "facing": "S (toward hub)",
+    "draftPortrait": "portrait-drafts/t08_face_draft.png",
+    "runtimeTarget": "t08_portrait.png",
+    "outlineAudit": {
+      "visible": 7717,
+      "border_light": 0,
+      "border_grey": 15
+    },
+    "cropProfile": {
+      "h": 0.4,
+      "w": 0.7,
+      "top_bias": 0.0,
+      "scale_boost": 1.0,
+      "center_skin": false,
+      "skin_upper_ratio": 0.48
+    }
+  },
+  {
+    "teenId": "T09",
+    "name": "Aisha",
+    "sourceSprite": "t09_seat04_day.png",
+    "seatIndex": "4",
+    "cushion": "N",
+    "facing": "S (toward hub)",
+    "draftPortrait": "portrait-drafts/t09_face_draft.png",
+    "runtimeTarget": "t09_portrait.png",
+    "outlineAudit": {
+      "visible": 16384,
+      "border_light": 0,
+      "border_grey": 0
+    },
+    "cropProfile": {
+      "h": 0.32,
+      "w": 0.58,
+      "top_bias": 0.22,
+      "scale_boost": 1.45,
+      "center_skin": true,
+      "skin_upper_ratio": 0.38
+    }
+  },
+  {
+    "teenId": "T10",
+    "name": "David",
+    "sourceSprite": "t10_seat04_day.png",
+    "seatIndex": "4",
+    "cushion": "N",
+    "facing": "S (toward hub)",
+    "draftPortrait": "portrait-drafts/t10_face_draft.png",
+    "runtimeTarget": "t10_portrait.png",
+    "outlineAudit": {
+      "visible": 7685,
+      "border_light": 0,
+      "border_grey": 45
+    },
+    "cropProfile": {
+      "h": 0.4,
+      "w": 0.7,
+      "top_bias": 0.0,
+      "scale_boost": 1.0,
+      "center_skin": false,
+      "skin_upper_ratio": 0.48
+    }
+  },
+  {
+    "teenId": "T11",
+    "name": "Stephanie",
+    "sourceSprite": "t11_seat04_day.png",
+    "seatIndex": "4",
+    "cushion": "N",
+    "facing": "S (toward hub)",
+    "draftPortrait": "portrait-drafts/t11_face_draft.png",
+    "runtimeTarget": "t11_portrait.png",
+    "outlineAudit": {
+      "visible": 16376,
+      "border_light": 18,
+      "border_grey": 0
+    },
+    "cropProfile": {
+      "h": 0.33,
+      "w": 0.56,
+      "top_bias": 0.09,
+      "scale_boost": 1.38,
+      "center_skin": true,
+      "skin_upper_ratio": 0.42
+    }
+  },
+  {
+    "teenId": "T12",
+    "name": "Derek",
+    "sourceSprite": "t12_seat04_day.png",
+    "seatIndex": "4",
+    "cushion": "N",
+    "facing": "S (toward hub)",
+    "draftPortrait": "portrait-drafts/t12_face_draft.png",
+    "runtimeTarget": "t12_portrait.png",
+    "outlineAudit": {
+      "visible": 8623,
+      "border_light": 0,
+      "border_grey": 53
+    },
+    "cropProfile": {
+      "h": 0.4,
+      "w": 0.7,
+      "top_bias": 0.0,
+      "scale_boost": 1.0,
+      "center_skin": false,
+      "skin_upper_ratio": 0.48
+    }
+  }
+]

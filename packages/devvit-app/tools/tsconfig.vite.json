@@ -1,0 +1,11 @@
+// pragma: allowlist secret
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "../dist/types/tools",
+    "tsBuildInfoFile": "../dist/types/tools/tsconfig.tsbuildinfo",
+    "types": ["node"],
+    "composite": true
+  },
+  "include": ["../vite.config.ts"]
+}

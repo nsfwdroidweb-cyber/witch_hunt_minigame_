@@ -1,0 +1,13 @@
+// pragma: allowlist secret
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "../dist/types/server",
+    "tsBuildInfoFile": "../dist/types/server/tsconfig.tsbuildinfo",
+    "customConditions": [],
+    "types": ["node"],
+    "composite": true
+  },
+  "include": ["../src/server/**/*"],
+  "references": [{ "path": "./tsconfig.shared.json" }]
+}

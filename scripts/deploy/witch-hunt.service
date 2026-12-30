@@ -1,0 +1,24 @@
+[Unit]
+Description=Witch Hunt match server
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/witch-hunt
+EnvironmentFile=/etc/witch-hunt.env
+ExecStart=/usr/bin/node packages/server/dist/index.js
+Restart=on-failure
+RestartSec=5
+# pragma: allowlist secret
+User=witch-hunt
+Group=witch-hunt
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/witch-hunt
+CapabilityBoundingSet=
+LockPersonality=true
+
+[Install]
+WantedBy=multi-user.target
