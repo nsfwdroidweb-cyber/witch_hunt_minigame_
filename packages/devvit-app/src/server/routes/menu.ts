@@ -16,6 +16,6 @@ menu.post("/post-create", async (c) => {
     );
   } catch (error) {
     console.error("menu post-create failed", error);
-    return c.json<UiResponse>({ showToast: "Failed to create Witch Hunt post" }, 400);
+    return c.json<UiResponse>({ showToast: "Failed to create minigame post" }, 400);
   }
 });

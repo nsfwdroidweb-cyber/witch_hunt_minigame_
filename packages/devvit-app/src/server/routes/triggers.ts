@@ -12,7 +12,7 @@ triggers.post("/on-app-install", async (c) => {
     return c.json<TriggerResponse>(
       {
         status: "success",
-        message: `Witch Hunt post created in r/${context.subredditName} (${post.id}, ${input.type ?? "install"})`,
+        message: `Witch Hunt Minigame post created in r/${context.subredditName} (${post.id}, ${input.type ?? "install"})`,
       },
       200
     );

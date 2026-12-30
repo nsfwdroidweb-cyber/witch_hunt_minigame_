@@ -1,11 +1,17 @@
-# Fresh Windows setup — clone, build, upload Devvit
+# Fresh Windows setup — minigame only (no chat)
 
-Use a **new folder** on your laptop. Node **22+** required (`node -v`).
+Delete any old clone so you do not upload the wrong client or an old build.
+
+## 0. Remove old folder (recommended)
+
+```cmd
+cd %USERPROFILE%\Documents
+rmdir /s /q witch_hunt_minigame
+```
 
 ## 1. Clone
 
 ```cmd
-cd %USERPROFILE%\Documents
 mkdir witch_hunt_minigame
 cd witch_hunt_minigame
 git clone https://github.com/nsfwdroidweb-cyber/witch_hunt_minigame_.git .
@@ -13,17 +19,26 @@ git checkout main
 git pull origin main
 ```
 
-## 2. Install + build (offline check)
+## 2. Install + build
+
+Node **22+** required (`node -v`).
 
 ```cmd
-cd %USERPROFILE%\Documents\witch_hunt_minigame
 npm install
 npm run build:devvit
 ```
 
-Look for **`[WH-DEBUG-BUILD] All checks passed`** and **`graveyard splash has mute control`**.
+Expect **`[graveyard] splash.html and game.html are Graveyard Run`** and **`[WH-DEBUG-BUILD] All checks passed`**.
 
-## 3. Reddit CLI login (once per machine)
+## 3. Confirm minigame (not 8-player circle)
+
+```cmd
+findstr /C:"btn-play" /C:"graveyard/play.js" packages\devvit-app\dist\client\splash.html
+```
+
+Must **not** contain `Enter the circle` or `default.js`.
+
+## 4. Reddit login
 
 ```cmd
 cd packages\devvit-app
@@ -31,63 +46,44 @@ npm run login
 npx devvit whoami
 ```
 
-## 4. Confirm minigame (not 8-player circle)
-
-After build, these must exist and **must not** mention “Enter the circle”:
-
-```cmd
-findstr /C:"btn-play" /C:"graveyard/play.js" packages\devvit-app\dist\client\splash.html
-```
-
-You should see **Play** + **graveyard/play.js**. If you see `Enter the circle` or `default.js`, run `npm run build` again from `packages\devvit-app`.
-
-`npm run deploy` runs **`[minigame-upload] OK`** before upload; it refuses the React full-game client.
-
 ## 5. Upload + playtest
 
-Default test sub in `devvit.json`: **r/PlayWitchHuntOnline**. App id: **witch-hunt-online** (use this slug in the playtest URL, not `witch-hunt`).
+App id: **`witch-hunt-online`**. Test sub: **`r/PlayWitchHuntOnline`**.
 
 ```cmd
-cd packages\devvit-app
 npm run deploy
+```
+
+Must print **`[minigame-upload] OK`**, then:
+
+```cmd
 npm run dev -- r/PlayWitchHuntOnline
 ```
 
-Or run the helper (same folder):
-
-```cmd
-scripts\devvit-playtest-windows.cmd
-```
-
-Open in browser:
+Playtest URL:
 
 `https://www.reddit.com/r/PlayWitchHuntOnline/?playtest=witch-hunt-online`
 
-On the sub: install/update the app → mod menu **Create Witch Hunt Minigame post** → play; use **Sound on / Sound off** during the duel.
+On the sub: install/update this app → **new post** via **Create Witch Hunt Minigame post**.
 
-## 6. Submit for review (when ready)
+You should see **Play** and the graveyard duel only — **no chat, no seats, no lobby**.
+
+## 6. Submit for review
+
+Use listing copy in `assets/reddit/LISTING.txt` (minigame only, no chat).
+
+Player-facing text for the developer portal: **`REDDIT_PUBLISH_README.md`**.
 
 ```cmd
-cd packages\devvit-app
 npm run launch
 ```
 
-## Wrong app on Reddit?
+## If Reddit mentioned “chat”
 
-If playtest shows **Enter the circle** / 8 seats, you are on the **old app** or an old upload:
+This repo uploads the **minigame only**: static client + server that only creates posts. Chat APIs are **not** shipped in the server bundle. If an old version is still installed, remove the app from the test sub and upload again with a **new post**.
 
-- Playtest URL must use **`?playtest=witch-hunt-online`** (see `name` in `devvit.json`).
-- On the mod sub: remove the old **Witch Hunt** app if installed, then install the version from this upload.
-- Create a **new** post after upload (old posts keep the client they were created with).
-
-## First-time Reddit app only
+## First-time app on Reddit
 
 ```cmd
-cd packages\devvit-app
 npm run register-app
 ```
-
-## More detail
-
-- [docs/deployment.md](../../docs/deployment.md#reddit-devvit-path) — full moderator checklist
-- [README.md](./README.md) — package layout

@@ -23,10 +23,7 @@
     "dir": "dist/server",
     "entry": "index.cjs"
   },
-  "permissions": {
-    "redis": true,
-    "realtime": true
-  },
+  "permissions": {},
   "menu": {
     "items": [
       {
