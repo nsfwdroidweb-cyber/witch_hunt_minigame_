@@ -33,6 +33,16 @@ if (existsCopiedSplash(splashPath)) {
 writeFileSync(splashPath, page);
 writeFileSync(join(clientDist, "game.html"), page);
 rmSync(join(clientDist, "assets", "teens"), { recursive: true, force: true });
+
+/** Drop React circle client so Devvit cannot ship the wrong post UI. */
+for (const name of ["default.js", "game.js", "default.js.map", "game.js.map"]) {
+  rmSync(join(clientDist, name), { force: true });
+}
+for (const suffix of [".bundled.js", ".bundled.js.map"]) {
+  rmSync(join(clientDist, `default${suffix}`), { force: true });
+  rmSync(join(clientDist, `game${suffix}`), { force: true });
+}
+
 console.log("[graveyard] splash.html and game.html are Graveyard Run; assets in dist/client/graveyard/");
 
 function existsCopiedSplash(path) {

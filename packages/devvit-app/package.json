@@ -16,7 +16,7 @@
     "repair:package": "node scripts/restore-devvit-package.mjs",
     "build:devvit": "npm --prefix ../.. run build:devvit",
     "dev": "npm run build && devvit playtest",
-    "deploy": "npm run build && devvit upload",
+    "deploy": "npm run build && node scripts/assert-minigame-upload.mjs && devvit upload",
     "launch": "npm run deploy && devvit publish",
     "login": "devvit login",
     "register-app": "npm run build && devvit init --force && npm run repair:package",
