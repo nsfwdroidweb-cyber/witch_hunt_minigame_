@@ -1,0 +1,29 @@
+Paste these into Reddit’s developer settings for Witch Hunt Minigame.
+
+App name
+Witch Hunt Minigame
+
+Tagline (20 characters or fewer)
+Face the Minister
+
+Featuring description (35 characters or fewer)
+Dodge beams. Face the Minister.
+
+Short description
+A one-screen graveyard duel. Run, jump, and cast fireballs while you dodge the Minister's beams.
+
+Longer description
+Witch Hunt Minigame is a graveyard duel you play inside a Reddit post. Move, jump, and cast fireballs while the Minister calls down dark beams. The whole fight stays in the post.
+
+Privacy policy URL
+https://witchhuntonline.duckdns.org/privacy/
+
+Terms of service URL
+https://witchhuntonline.duckdns.org/terms/
+
+Files in this folder
+logo.png        1024×1024  close-up of the witch casting on the dirt
+featuring.png   1500×1000  witch casting at the Minister
+fallback.png    1500×1000  same image as featuring.png
+title.png       560×256    the words Witch Hunt only
+featuring.mp4   1200×800   title-screen clip, 3:2, 10.7s, 30 fps, under 1 MB

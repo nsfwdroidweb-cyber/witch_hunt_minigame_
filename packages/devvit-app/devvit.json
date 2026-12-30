@@ -1,6 +1,12 @@
 {
   "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
-  "name": "witch-hunt",
+  "name": "witch-hunt-online",
+  "marketingAssets": {
+    "icon": "assets/icon.png"
+  },
+  "dev": {
+    "subreddit": "PlayWitchHuntOnline"
+  },
   "post": {
     "dir": "dist/client",
     "entrypoints": {
@@ -24,8 +30,8 @@
   "menu": {
     "items": [
       {
-        "label": "Create Witch Hunt post",
-        "description": "Open a new interactive post for this subreddit",
+        "label": "Create Witch Hunt Minigame post",
+        "description": "Post the Witch Hunt minigame",
         "location": "subreddit",
         "forUserType": "moderator",
         "endpoint": "/internal/menu/post-create"
@@ -37,6 +43,6 @@
   },
   "scripts": {
     "dev": "npm run build:watch",
-    "build": "npm run build"
+    "build": "node scripts/devvit-playtest-build.mjs"
   }
 }

@@ -5,15 +5,25 @@
   "license": "UNLICENSED",
   "type": "module",
   "scripts": {
-    "build": "npm run copy:teen-sprites && vite build",
-    "build:watch": "npm run copy:teen-sprites && vite build --watch",
-    "copy:teen-sprites": "bash scripts/copy-teen-day-sprites.sh",
+    "prebuild": "node scripts/print-build-banner.mjs",
+    "build:shared": "npm run build --prefix ../shared",
+    "build": "npm run build:shared && npm run copy:teen-sprites && vite build && node scripts/copy-graveyard-minigame.mjs",
+    "build:watch": "npm run build:shared && npm run copy:teen-sprites && vite build --watch",
+    "copy:teen-sprites": "node scripts/copy-teen-day-sprites.mjs",
     "playtest:dry": "npm run build",
-    "dev": "npm run copy:teen-sprites && devvit playtest",
+    "verify:build": "node scripts/verify-devvit-build.mjs",
+    "debug:audit": "npm run build && node scripts/devvit-debug-audit.mjs",
+    "repair:package": "node scripts/restore-devvit-package.mjs",
+    "build:devvit": "npm --prefix ../.. run build:devvit",
+    "dev": "npm run build && devvit playtest",
     "deploy": "npm run build && devvit upload",
     "launch": "npm run deploy && devvit publish",
     "login": "devvit login",
-    "test:types": "tsc -p tsconfig.check.json"
+    "register-app": "npm run build && devvit init --force && npm run repair:package",
+    "render-icon": "python3 ../../client/public/assets/pipeline/render_brand_assets.py --devvit-icon",
+    "test:types": "tsc -p tsconfig.check.json",
+    "ui:dev": "npm run build:shared && vite --config vite.ui-lab.config.ts",
+    "ui:build": "npm run build:shared && npm run copy:teen-sprites && vite build --config vite.ui-lab.config.ts"
   },
   "engines": {
     "node": ">=22.0.0"

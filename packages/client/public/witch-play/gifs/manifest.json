@@ -1,0 +1,26 @@
+{
+  "version": 10,
+  "note": "Idle is scaled to the walk height (524/640) with feet on the walk ground line.",
+  "animations": {
+    "idle": {
+      "file": "witch_idle.gif",
+      "sha256": "9344cf43e12f78a64a700d40c9187e105b2cef957094ed6141633b8f21ca3299",
+      "bytes": 1411542
+    },
+    "run": {
+      "file": "witch_walking_slightly_faster.gif",
+      "sha256": "803101087eda65c42ec3df9c23879265ec48677367f6328b247a495eef49b0a1",
+      "bytes": 1082217
+    },
+    "jump": {
+      "file": "witch_jumping_takeoff.gif",
+      "sha256": "3dada922035d05f633c7810f6a69cd7ee9444ce0d0ff0a9716b2fcb31e7dc662",
+      "bytes": 366337
+    },
+    "cast": {
+      "file": "witch_casting.gif",
+      "sha256": "517b8716b5d9ae164c0b79c31d2717ee4c4d311cb260f6f6fda690b37d94adba",
+      "bytes": 1074139
+    }
+  }
+}

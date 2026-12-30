@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Witch Hunt Minigame</title>
+    <style>
+      html, body {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #070b18;
+        color: #e8e0d4;
+        font-family: ui-monospace, "Courier New", monospace;
+      }
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      #stage {
+        position: relative;
+        container-type: size;
+        aspect-ratio: 16 / 9;
+        width: min(100vw, calc(100dvh * 16 / 9));
+        height: min(100dvh, calc(100vw * 9 / 16));
+        line-height: 0;
+        background: #000;
+      }
+      canvas#view,
+      canvas.overlay {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+        background: transparent;
+        image-rendering: pixelated;
+        image-rendering: crisp-edges;
+        touch-action: none;
+      }
+      #fx { z-index: 3; }
+      #boss { z-index: 4; }
+      #ui { z-index: 5; }
+      #menu {
+        position: absolute;
+        inset: 0;
+        z-index: 6;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+      }
+      #menu .card {
+        display: none !important;
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1.1rem;
+        background: none;
+        border: none;
+      }
+      #menu .card.show {
+        display: flex !important;
+        animation: card-in 0.45s ease both;
+      }
+      #menu .banner {
+        margin: 0;
+        font-size: 8cqw;
+        line-height: 0.95;
+        letter-spacing: 0.06em;
+        color: #f3ecdf;
+        text-align: center;
+        pointer-events: none;
+      }
+      #menu .panel {
+        pointer-events: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.7rem;
+        padding: 1.4rem 1.6rem;
+        background: #120e16;
+        border: 3px solid #c9a86c;
+        min-width: 16rem;
+        text-align: center;
+      }
+      @keyframes card-in {
+        from { opacity: 0; transform: translateY(14px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      #menu p {
+        margin: -0.35rem 0 0.2rem;
+        font-size: 1rem;
+        letter-spacing: 0.14em;
+        color: #c9a86c;
+      }
+      #menu button, #menu a.btn {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 0.55rem 0.8rem;
+        font-size: 2.4cqw;
+        background: #2a1830;
+        color: #f3ecdf;
+        border: 2px solid #c9a86c;
+        font: inherit;
+        letter-spacing: 0.04em;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      #menu button:hover, #menu a.btn:hover { background: #3d2444; }
+      #menu label {
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+        font-size: 0.78rem;
+        color: #c8b8d0;
+        cursor: pointer;
+      }
+      #witch {
+        position: absolute;
+        left: 0;
+        top: 0;
+        z-index: 2;
+        pointer-events: none;
+        image-rendering: pixelated;
+        image-rendering: crisp-edges;
+        transform-origin: center center;
+      }
+      .mute-fab {
+        position: absolute;
+        top: 0.55rem;
+        right: 0.55rem;
+        z-index: 8;
+        pointer-events: auto;
+        padding: 0.35rem 0.55rem;
+        font-size: 0.72rem;
+        letter-spacing: 0.04em;
+        background: #2a1830;
+        color: #f3ecdf;
+        border: 2px solid #c9a86c;
+        font: inherit;
+        cursor: pointer;
+      }
+      .mute-fab:hover { background: #3d2444; }
+    </style>
+  </head>
+  <body>
+    <div id="stage">
+      <canvas id="view" width="960" height="540"></canvas>
+      <img id="witch" alt="" />
+      <canvas id="fx" class="overlay" width="960" height="540"></canvas>
+      <canvas id="boss" class="overlay" width="960" height="540"></canvas>
+      <canvas id="ui" class="overlay" width="960" height="540"></canvas>
+      <button type="button" id="btn-mute" class="mute-fab" aria-pressed="false">Sound on</button>
+      <div id="menu">
+        <div class="card" id="card-title">
+          <h1 class="banner">Witch Hunt</h1>
+          <div class="panel">
+            <button type="button" id="btn-play">Play</button>
+            <label><input type="checkbox" id="mute" /> Mute all sound (music and effects)</label>
+          </div>
+        </div>
+        <div class="card" id="card-win">
+          <h1 class="banner">You Win!</h1>
+          <div class="panel">
+            <button type="button" id="btn-again">Play Again</button>
+          </div>
+        </div>
+        <div class="card" id="card-lose">
+          <h1 class="banner">You Lose!</h1>
+          <div class="panel">
+            <button type="button" id="btn-retry">Try Again?</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="./play.js" defer></script>
+  </body>
+</html>

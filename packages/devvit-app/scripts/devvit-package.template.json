@@ -1,0 +1,45 @@
+{
+  "name": "@witch-hunt/devvit-app",
+  "version": "0.1.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "scripts": {
+    "prebuild": "node scripts/print-build-banner.mjs",
+    "build:shared": "npm run build --prefix ../shared",
+    "build": "npm run build:shared && npm run copy:teen-sprites && vite build",
+    "build:watch": "npm run build:shared && npm run copy:teen-sprites && vite build --watch",
+    "copy:teen-sprites": "node scripts/copy-teen-day-sprites.mjs",
+    "playtest:dry": "npm run build",
+    "verify:build": "node scripts/verify-devvit-build.mjs",
+    "repair:package": "node scripts/restore-devvit-package.mjs",
+    "build:devvit": "npm --prefix ../.. run build:devvit",
+    "dev": "npm run build && devvit playtest",
+    "deploy": "npm run build && devvit upload",
+    "launch": "npm run deploy && devvit publish",
+    "login": "devvit login",
+    "register-app": "npm run build && devvit init --force && npm run repair:package",
+    "render-icon": "python3 ../../client/public/assets/pipeline/render_brand_assets.py --devvit-icon",
+    "test:types": "tsc -p tsconfig.check.json"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "dependencies": {
+    "@devvit/start": "0.15.7",
+    "@devvit/web": "0.15.7",
+    "@hono/node-server": "2.1.11",
+    "@witch-hunt/shared": "*",
+    "devvit": "0.15.7",
+    "hono": "4.7.2",
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.1.0",
+    "@types/react-dom": "19.1.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "typescript": "^5.7.2",
+    "vite": "8.4.2"
+  }
+}
