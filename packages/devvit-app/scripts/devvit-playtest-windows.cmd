@@ -5,7 +5,7 @@ cd /d "%~dp0\.."
 echo === Witch Hunt Devvit playtest (Windows) ===
 echo This uploads to Reddit; play in the browser URL it prints.
 echo Website test (no CMD): https://witchhunt.duckdns.org/
-echo Full CMD steps: DEBUG_CMD.md in this folder
+echo Full CMD steps: FRESH_START_WINDOWS.md in this folder
 echo.
 pushd "%~dp0\..\.."
 echo --- git (expect branch cursor/witch-hunt-docs-4676) ---
