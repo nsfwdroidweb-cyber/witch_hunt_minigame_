@@ -108,6 +108,8 @@ export function verifyDevvitBuild({ quiet = false, throttleMs = DEFAULT_THROTTLE
     if (graveyardEntry) {
       if (!splash.includes('id="btn-mute"')) fail("graveyard splash missing always-visible mute control");
       else ok("graveyard splash has mute control");
+      if (!splash.includes('id="touch-controls"')) fail("graveyard splash missing touch controls");
+      else ok("graveyard splash has touch controls");
       if (!splash.includes("graveyard/play.js")) fail("graveyard splash missing play.js entry");
       else ok("graveyard splash loads play.js");
     } else {

@@ -37,6 +37,37 @@ window.addEventListener("keyup", (e) => {
   if (e.code === "Space") keys.delete(" ");
 });
 
+const touchBar = document.getElementById("touch-controls");
+
+function bindTouchButton(id, ...keyNames) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const press = (e) => {
+    e.preventDefault();
+    for (const k of keyNames) keys.add(k);
+  };
+  const release = (e) => {
+    e.preventDefault();
+    for (const k of keyNames) keys.delete(k);
+  };
+  el.addEventListener("pointerdown", press);
+  el.addEventListener("pointerup", release);
+  el.addEventListener("pointercancel", release);
+  el.addEventListener("pointerleave", release);
+}
+
+bindTouchButton("touch-left", "a");
+bindTouchButton("touch-right", "d");
+bindTouchButton("touch-jump", " ", "w");
+bindTouchButton("touch-cast", "e");
+
+function syncTouchBar() {
+  if (!touchBar) return;
+  const active = phase !== "title";
+  touchBar.hidden = !active;
+  touchBar.dataset.active = active ? "true" : "false";
+}
+
 function wantsLeft() {
   return keys.has("a") || keys.has("arrowleft");
 }

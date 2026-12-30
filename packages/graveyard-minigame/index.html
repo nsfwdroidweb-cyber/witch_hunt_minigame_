@@ -148,6 +148,45 @@
         cursor: pointer;
       }
       .mute-fab:hover { background: #3d2444; }
+      #touch-controls {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0.35rem;
+        z-index: 9;
+        display: none;
+        justify-content: center;
+        align-items: flex-end;
+        gap: 0.35rem;
+        padding: 0 0.4rem 0.25rem;
+        pointer-events: none;
+        box-sizing: border-box;
+      }
+      #touch-controls[data-active="true"] {
+        display: flex;
+      }
+      #touch-controls button {
+        pointer-events: auto;
+        flex: 1;
+        max-width: 4.2rem;
+        min-height: 2.75rem;
+        padding: 0.35rem 0.2rem;
+        font-size: 0.65rem;
+        line-height: 1.1;
+        letter-spacing: 0.02em;
+        background: #2a1830;
+        color: #f3ecdf;
+        border: 2px solid #c9a86c;
+        font: inherit;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      #touch-controls button:active { background: #4a2844; }
+      #touch-jump, #touch-cast { max-width: 3.6rem; }
+      @media (hover: none) and (pointer: coarse) {
+        #touch-controls { display: flex; }
+      }
     </style>
   </head>
   <body>
@@ -158,6 +197,12 @@
       <canvas id="boss" class="overlay" width="960" height="540"></canvas>
       <canvas id="ui" class="overlay" width="960" height="540"></canvas>
       <button type="button" id="btn-mute" class="mute-fab" aria-pressed="false">Sound on</button>
+      <div id="touch-controls" aria-label="Touch controls" hidden>
+        <button type="button" id="touch-left" aria-label="Move left">Left</button>
+        <button type="button" id="touch-right" aria-label="Move right">Right</button>
+        <button type="button" id="touch-jump" aria-label="Jump">Jump</button>
+        <button type="button" id="touch-cast" aria-label="Cast">Cast</button>
+      </div>
       <div id="menu">
         <div class="card" id="card-title">
           <h1 class="banner">Witch Hunt</h1>

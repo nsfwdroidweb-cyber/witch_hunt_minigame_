@@ -30,6 +30,9 @@ for (const [label, path] of [
   if (!html.includes('id="btn-play"')) {
     errors.push(`${label} missing minigame Play button`);
   }
+  if (!html.includes('id="touch-controls"')) {
+    errors.push(`${label} missing touch controls`);
+  }
   if (html.includes("Enter the circle") || html.includes("./default.js")) {
     errors.push(`${label} still references the 8-player circle UI`);
   }
